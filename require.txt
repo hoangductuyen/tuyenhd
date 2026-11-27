@@ -1,0 +1,105 @@
+I. Danh sách class ( - tương ứng trường private, + là public )
+   1. Employee:
+      - employeeID: std::string
+      - department: Department
+      - fullName: std::string
+      - position: std::string
+      - salary: double
+      + Employee() 
+      + Employee(std::string, Department, std::string, std::string, double)
+      + getters/setters
+      + tostd::string(): std::string
+      + screenstd::string(): std::string
+      + operator<(other: const Employee&): bool
+
+   2. Department:
+      - departmentID: std::string
+      - departmentName: std::string
+      - location: std::string
+      - budget: double	
+      + Department() 
+      + Department(std::string, std::string, std::string, double)
+      + getters/setters
+      + tostd::string(): std::string
+
+   3. EntityList (template <typename T>, class cơ sở):
+      # protected: thuộc tính và dữ liệu dùng chung
+      - hasLoadFromFile: bool
+      - hasChangeNotUpdated: bool
+      - itemArr: std::vector<T>
+      + EntityList()
+      + loadFromFile(filename: std::string): bool
+      + saveToFile(filename: std::string): bool
+      + searchID(id: std::string): int
+
+   4. DepartmentList kế thừa EntityList<Department>:
+      - departmentArr: Department[]
+      + DepartmentList()
+      + loadFromFile(filename: std::string): bool => Set dữ liệu từ file department.txt vào departmentArr
+      + saveToFile(filename: std::string): bool
+      + searchID(id: std::string): int
+      + getUserChoice(): Department
+      + addDepartment(): void
+      + updateDepartment(): void
+      + listDepartments(): void
+
+    5. EmployeeList kế thừa EntityList<Employee>:
+      - employeeArr: Employee[]
+      - departmentList: DepartmentList
+      + EmployeeList(DepartmentList)
+      + loadFromFile(filename: std::string): bool  => Set dữ liệu từ file employee.txt vào employeeArr
+      + saveToFile(filename: std::string): bool
+      + searchID(id: std::string): int
+      + addEmployee(): void
+      + removeEmployee(): bool
+      + updateEmployee(): bool
+      + listEmployees(): void
+      + printBasedDepartmentName(): void
+
+    6. Menu:
+      + int_getChoice(options: std::vector<T>): int
+      + ref_getChoice(options: std::vector<T>): E
+
+    7. EmployeeManager:
+      + main(): void
+
+II. Flow run
+    Start hàm main ở EmployeeManager => init đối tượng chứa các class DepartmentList, EmployeeList và Menu và danh sách options
+    => Gọi loadFromFile() trong DepartmentList và EmployeeList
+    => start while(true) {
+        choose = int_getChoice(options)
+        switch choose => Thực hiện thao tác tương ứng với choose
+    }
+
+III. Danh sách options:
+    1. List all Department
+    2. Add a new Department
+    3. Search Department by ID
+    4. Update Department
+    5. Remove Department
+    6. Save Department to department.txt
+    7. List all Employee
+    8. Search Employee by partital departmentName
+    9. Add a new Employee
+    10. Update Employee
+    11. Remove Employee
+    12. Save Employee to employee.txt
+    0. Exit
+
+IV. Yêu cầu:
+    1. ID là duy nhất trong List
+    2. Khi loadFromFile nếu không có file thì throw lỗi, ở hàm sẽ bọc catch lại và in ra màn hình lỗi bị throw
+    3. Confirm xác nhận xóa employee trước khi thực hiện remove from list
+    4. Luôn show dữ liệu compare trước và sau update và yêu cầu xác nhận lại mới update
+    5. Khi add Employee => Show danh sách Department để chọn Id Department trong list trước 
+       => Nếu không có thì yêu cầu nhập lại hoặc thoát add Employee
+    6. Khi add/update employee => Kiểm tra tổng salary của tất cả employee trong cùng department xem đã vượt budget chưa, nếu đã vượt cần confirm trước khi lưu
+    7. Xóa department cần kiểm tra còn employee trực thuộc không
+       => Nếu có hiển thị 2 option là chuyển tất cả employee sang phòng ban khác hoặc xóa tất cả employee kèm theo
+       => Xác nhận confirm lần cuối trước khi thực hiện xóa
+    8. Trong department.txt phải có ít nhất 3 row item mẫu và employee.txt phải có ít nhất 5 row item mẫu
+    9. Nếu searchID nếu không có dữ liệu phù hợp => Báo không tại
+    10. Tất cả các trường trong Department và Employee phải điền đủ dữ liệu, không cho bỏ trống
+    11. Khi chọn 0, trước khi Exit chương trình cần kiểm tra trong EmployeeList và DepartmentList có dữ liệu nào chưa lưu không, nếu có thì confirm xem có lưu lại trước khi xóa hay không
+    13. int_getChoice khi chọn sai sẽ yêu cầu chọn lại, không chấp nhận bỏ trống, nhập khác index option, chữ hoặc ký tự khác
+
